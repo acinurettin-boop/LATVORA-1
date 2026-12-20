@@ -1,0 +1,49 @@
+{
+  "expected": {
+    "cost_bps": 1.0,
+    "held_out_mse": {
+      "climatology": 11998.25,
+      "identity": 0.0,
+      "linear": 2999.5625
+    },
+    "method": "identity",
+    "params": {},
+    "revision": "bd629234e33aec6a31aa9e1b22d91e61ea645b0b35eb71f46903a0cd125fe7cc",
+    "rows": 30,
+    "schema_version": "latvora-net-expected-calibration/v1"
+  },
+  "long": {
+    "cost_bps": 1.0,
+    "held_out_brier": {
+      "climatology": 0.25,
+      "identity": 0.016250000000000004,
+      "platt": 0.00018359938775805825
+    },
+    "method": "platt",
+    "params": {
+      "a": 0.1972376801325692,
+      "b": 2.2285789694752656
+    },
+    "revision": "d62c17a9308f877b4ea8b76a6c7d05f5adf5eca429f2a66bddc922496b5f2112",
+    "rows": 30,
+    "schema_version": "latvora-net-probability-calibration/v1",
+    "side": "long"
+  },
+  "short": {
+    "cost_bps": 1.0,
+    "held_out_brier": {
+      "climatology": 0.25,
+      "identity": 0.016250000000000004,
+      "platt": 0.00018359938775805828
+    },
+    "method": "platt",
+    "params": {
+      "a": 0.1972376801325692,
+      "b": 2.2285789694752656
+    },
+    "revision": "41f33c73f7da8b5a298cac971173b58d5f40bbe2c6ce2dd8d3044ecb6904ce73",
+    "rows": 30,
+    "schema_version": "latvora-net-probability-calibration/v1",
+    "side": "short"
+  }
+}

@@ -1,0 +1,406 @@
+{
+ "bar_class": "intraday",
+ "bar_seconds": 900.0,
+ "data_binding": {
+  "finer_store": {
+   "default": {
+    "external=false": "rv_store",
+    "external=true": "ladder"
+   },
+   "ladder": {
+    "feature.ladder": true,
+    "panels[0].sources": [
+     {
+      "bar_seconds": "<finer bar_seconds>",
+      "path": "<store directory>"
+     }
+    ]
+   },
+   "measured_source_bar_seconds": null,
+   "rv_store": {
+    "feature.rv_store": "<store directory of the finer bars>"
+   }
+  },
+  "not_in_the_profile": [
+   "panels",
+   "split",
+   "device.name",
+   "train.seed",
+   "calibration.weights_version"
+  ]
+ },
+ "describe": {
+  "bar_class": "intraday",
+  "bar_seconds": 900.0,
+  "differences_from_measured_runs": [
+   "calibration.method=none (the runs: sigma_scale, then the default; headline numbers are the raw mixture)",
+   "train.selection_stride=1 (the runs: the thinned data.row_stride anchors); the rule that picks the epoch is unchanged, the rows it reads are every observed target bar of the selection slice (close anchors only)",
+   "net.loc_own=true (the runs had no location path: a zero mean log return); the shift is zero-initialised, so the profile's network starts at the measured model, and its coefficients are trained"
+  ],
+  "elements": [
+   {
+    "id": "L19",
+    "key": "net.head_shape=pooled",
+    "on": true,
+    "why": "state-free pooled shape; memorisation stopped"
+   },
+   {
+    "id": "L32",
+    "key": "net.shape_state=true",
+    "on": true,
+    "why": "state-dependent pooled shape; resolved at 15 m in two periods, with RV at 1 h"
+   },
+   {
+    "id": "L15",
+    "key": "net.loc_mode=structured",
+    "on": true,
+    "why": "structured location"
+   },
+   {
+    "id": "L16",
+    "key": "net.head_scale=unit",
+    "on": true,
+    "why": "unit-variance shape"
+   },
+   {
+    "id": "L21",
+    "key": "net.drift_mode=zero",
+    "on": true,
+    "why": "no hidden constant directional bet"
+   },
+   {
+    "id": "L17/L28",
+    "key": "net.scale_skip=termstruct_q",
+    "on": true,
+    "why": "explicit linear skip over the last bar and the query scalars; part of every measured headline run"
+   },
+   {
+    "id": "L24",
+    "key": "feature.calendar_har=true",
+    "on": true,
+    "why": "calendar-time HAR scale state"
+   },
+   {
+    "id": "L14/L23",
+    "key": "train.row_stride=8 train.dedupe_bars=true",
+    "on": true,
+    "why": "all-bar training: the largest measured gain"
+   },
+   {
+    "id": "L5",
+    "key": "train.ema_decay=0.999",
+    "on": true,
+    "why": "weight averaging (the measured runs)"
+   },
+   {
+    "id": "L1",
+    "key": "feature.seasonality",
+    "on": true,
+    "why": "hour / weekday seasonality, intraday only"
+   },
+   {
+    "id": "L29",
+    "key": "feature.slot_season",
+    "on": true,
+    "why": "slot seasonality of the scale branch, intraday only"
+   },
+   {
+    "id": "L12",
+    "key": "data.anchor_mode=event",
+    "on": false,
+    "why": "event-time training anchors of the measured daily runs (multi-market closes)"
+   },
+   {
+    "id": "L26",
+    "key": "feature.rv_store",
+    "on": "with sources (binding rv_store)",
+    "why": "finer-resolution realised variance; resolved for 1 h ← 15 m in two periods; no effect for 15 m ← 1 m"
+   },
+   {
+    "id": "L35",
+    "key": "feature.ladder",
+    "on": "with sources (binding ladder; default with external=True)",
+    "why": "role-bound variance ladder: equivalent to L26, not superior"
+   },
+   {
+    "id": "N4",
+    "key": "train.selection_stride=1",
+    "on": true,
+    "why": "dense selection: every observed target bar of the selection slice picks the epoch; NOT part of the measured runs"
+   },
+   {
+    "id": "CAL",
+    "key": "calibration.method=none",
+    "on": true,
+    "why": "no multiplier helped out of sample; the measured headline numbers are the raw mixture"
+   },
+   {
+    "id": "L25",
+    "key": "net.loc_own=true",
+    "on": true,
+    "why": "signed return requirement: with a zero location the mean log return is exactly 0 and the expected return can never be negative.  The shift is zero-initialised (the network starts at the measured zero-location model) and bounded by net.mu_bound.  Measured on daily only: F1 -0.00017 +- 0.00059, D2018 +0.00068 +- 0.00074, both unresolved; intraday not measured.  The element is on because signed output is required, not because a gain was shown"
+   },
+   {
+    "id": "L33",
+    "key": "net.rel=xs (+ forward gate)",
+    "on": true,
+    "why": "relational capability; a market's loading is admitted only if it passes the forward gate on the training data; measured relational gain NOT shown"
+   },
+   {
+    "id": "L34",
+    "key": "net.scale_encoder",
+    "on": false,
+    "why": "the capacity dial: off in the profile, searchable in hpo_space"
+   }
+  ],
+  "evidence": {
+   "measured": true,
+   "member": "15 m",
+   "reference": "model - linear HAR reference H1 -0.00160 +- 0.00055, H2 -0.00161 +- 0.00024",
+   "runs": [
+    "runs/full/m15_shp",
+    "runs/full/m15h2_shp"
+   ]
+  },
+  "grid": {
+   "data.delays": [
+    0,
+    1
+   ],
+   "data.eval_dh": [
+    [
+     1,
+     4
+    ],
+    [
+     1,
+     16
+    ],
+    [
+     1,
+     96
+    ],
+    [
+     0,
+     4
+    ],
+    [
+     0,
+     16
+    ],
+    [
+     0,
+     96
+    ]
+   ],
+   "data.horizon_max": 96,
+   "data.horizon_min": 1,
+   "data.placebo.shift_max_bars": 5376,
+   "data.row_stride": 160,
+   "label.span_slack_seconds": 5400.0,
+   "train.row_stride": 8
+  },
+  "grid_rule": "evaluation cells d ∈ {1, 0} × the three primary horizons (1 h, 4 h, 24 h in bars); slack 6 bars",
+  "limits": "none enforced: capacity, bar size, universe size and the horizon range are configuration",
+  "name": "latvora1_rel_900",
+  "off": [
+   "L2",
+   "L3b",
+   "L11",
+   "L13",
+   "L22",
+   "L27",
+   "L30",
+   "L31",
+   "grid_mix",
+   "staged fit / anchoring (N3)"
+  ],
+  "relational": {
+   "keys": {
+    "data.xs_stats": true,
+    "net.context_pool": "none",
+    "net.mode": "relational",
+    "net.rel": "xs",
+    "net.rel_fresh_bars": 1.5,
+    "net.rel_group": "calendar",
+    "net.rel_min_peers": 10,
+    "net.rel_stats": [
+     "z2",
+     "gk",
+     "f9",
+     "har1"
+    ],
+    "train.rel_forward_gate": true,
+    "train.rel_gate_block_days": 21,
+    "train.rel_gate_blocks": 3,
+    "train.rel_gate_se_mult": 1.0,
+    "train.rel_l2": 0.001,
+    "train.rel_min_group_rows": 20000,
+    "train.rel_stage": "frozen_base"
+   },
+   "statement": "relational capability; a market's loading is admitted only if it passes the forward gate on the training data; measured relational gain NOT shown",
+   "verdict": "REL − SELF not resolved; K3 FAILED"
+  },
+  "release": "LATVORA-1",
+  "training": "two steps: SELF base (rmf.trainer), then the relational stage on its frozen tensors (rmf.relational.train_relational)",
+  "variant": "REL"
+ },
+ "external_overrides": {
+  "artifact.schema": "v2",
+  "forecast.scope_mode": "range",
+  "protocol.seal_policy": "external"
+ },
+ "inert_keys": [
+  "data.context_lookback",
+  "net.a_lags",
+  "net.a_top_pairs",
+  "net.cross_dim",
+  "net.d_model",
+  "net.dropout",
+  "net.gate_bias_init",
+  "net.heads",
+  "net.k_attend",
+  "net.layers",
+  "net.lead_lags",
+  "net.pair_shrinkage",
+  "net.patch_len",
+  "net.r_latent",
+  "net.r_target_latents",
+  "net.summary_scales",
+  "net.tcn_dilations",
+  "net.tcn_kernel"
+ ],
+ "name": "latvora1_rel_900",
+ "nearly_inert": {
+  "data.lookback": "the target window is not encoded; it only sizes the observed-fraction scalar of the query (and the window of a net.scale_encoder, when one is switched on)",
+  "net.encoder": "no window encoder is built, but the value is checked: it must stay 'tcn' (the only implemented one)"
+ },
+ "overrides": {
+  "calibration.method": "none",
+  "data.anchor_mode": "target_close",
+  "data.batch": 512,
+  "data.context_lookback": 64,
+  "data.delays": [
+   0,
+   1
+  ],
+  "data.eval_dh": [
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    16
+   ],
+   [
+    1,
+    96
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    16
+   ],
+   [
+    0,
+    96
+   ]
+  ],
+  "data.fresh_pairs": false,
+  "data.horizon_max": 96,
+  "data.horizon_min": 1,
+  "data.horizon_sampling": "loguniform",
+  "data.lookback": 64,
+  "data.pair_window": 128,
+  "data.placebo.shift_max_bars": 5376,
+  "data.row_stride": 160,
+  "data.xs_stats": true,
+  "feature.calendar_har": true,
+  "feature.extra_scale_features": true,
+  "feature.funding_table": "",
+  "feature.ladder": false,
+  "feature.rv_store": "",
+  "feature.seasonality": true,
+  "feature.slot_halflife_days": 28.0,
+  "feature.slot_season": true,
+  "feature.vol_estimator": "yang_zhang",
+  "label.span_slack_seconds": 5400.0,
+  "net.context_fusion": true,
+  "net.context_pool": "none",
+  "net.cross_channel": false,
+  "net.d_model": 64,
+  "net.drift_mode": "zero",
+  "net.dropout": 0.3,
+  "net.family": "D",
+  "net.head_scale": "unit",
+  "net.head_shape": "pooled",
+  "net.head_symmetric": false,
+  "net.k_attend": 32,
+  "net.loc_funding": false,
+  "net.loc_mode": "structured",
+  "net.loc_own": true,
+  "net.loc_signals": "none",
+  "net.mixture_k": 4,
+  "net.mode": "relational",
+  "net.query_basis": "fourier",
+  "net.r_latent": 16,
+  "net.rel": "xs",
+  "net.rel_fresh_bars": 1.5,
+  "net.rel_group": "calendar",
+  "net.rel_min_peers": 10,
+  "net.rel_stats": [
+   "z2",
+   "gk",
+   "f9",
+   "har1"
+  ],
+  "net.scale_class": false,
+  "net.scale_encoder": "none",
+  "net.scale_encoder_depth": 1,
+  "net.scale_encoder_width": 32,
+  "net.scale_har_skip": false,
+  "net.scale_hidden": 32,
+  "net.scale_layers": 2,
+  "net.scale_mlp": true,
+  "net.scale_pool_stats": [
+   "mean"
+  ],
+  "net.scale_skip": "termstruct_q",
+  "net.shape_state": true,
+  "train.anchor_l2": 0.0,
+  "train.anchor_phase": "fixed",
+  "train.dedupe_bars": true,
+  "train.ema_decay": 0.999,
+  "train.gate_l1": 0.0,
+  "train.grad_clip": 1.0,
+  "train.loc_l2": 0.0,
+  "train.lr": 0.003,
+  "train.max_epochs": 8,
+  "train.param_groups": "single",
+  "train.patience": 5,
+  "train.rel_forward_gate": true,
+  "train.rel_gate_block_days": 21,
+  "train.rel_gate_blocks": 3,
+  "train.rel_gate_se_mult": 1.0,
+  "train.rel_l2": 0.001,
+  "train.rel_min_group_rows": 20000,
+  "train.rel_stage": "frozen_base",
+  "train.row_stride": 8,
+  "train.selection_max_rows": 0,
+  "train.selection_stride": 1,
+  "train.selection_weights": "best_of",
+  "train.stage_a_epochs": 0,
+  "train.stage_a_lr": 0.0,
+  "train.w_crps": 1.0,
+  "train.w_nll": 1.0,
+  "train.warmup_steps": 100,
+  "train.weight_decay": 0.01
+ },
+ "release": "LATVORA-1",
+ "schema": "latvora1-profile/v1",
+ "variant": "REL"
+}

@@ -1,0 +1,409 @@
+{
+  "schema_version": "rmf-config/v1",
+  "bars": {
+    "ohlc_tol": 1e-06,
+    "allow_close_only": false
+  },
+  "data": {
+    "lookback": 64,
+    "context_lookback": 64,
+    "pair_window": 128,
+    "min_observed": 16,
+    "horizon_min": 1,
+    "horizon_max": 21,
+    "delays": [
+      0,
+      1
+    ],
+    "eval_dh": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        1,
+        21
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        21
+      ]
+    ],
+    "horizons_per_step": 6,
+    "batch": 512,
+    "row_stride": 10,
+    "universe_dropout_p": 0.5,
+    "universe_keep_min": 0.5,
+    "context_dropout": 0.1,
+    "max_age_bars": 2.0,
+    "max_store_age_bars": 2.0,
+    "placebo": {
+      "shift_min_bars": 60,
+      "shift_max_bars": 400,
+      "match_keys": [
+        "weekday",
+        "hour_bucket",
+        "ctx_obs_bucket",
+        "vol_ratio_bucket"
+      ]
+    },
+    "fresh_pairs": true,
+    "anchor_mode": "event",
+    "event_anchor_max": 1,
+    "horizon_sampling": "grid_mix",
+    "xs_stats": true,
+    "xs_target_peers_only": false,
+    "xs_peer_universe": [],
+    "context_max": 0,
+    "prepare_mode": "memory",
+    "prepare_block_rows": 0
+  },
+  "feature": {
+    "vol_halflife_bars": 20.0,
+    "vol_fast_halflife": 5.0,
+    "vol_slow_halflife": 60.0,
+    "vol_warmup_bars": 10,
+    "vol_floor": 1e-06,
+    "volume_halflife_bars": 20.0,
+    "clip_ret": 10.0,
+    "clip_range": 10.0,
+    "clip_body": 10.0,
+    "clip_gap": 10.0,
+    "clip_vol": 5.0,
+    "clip_vr": 3.0,
+    "vol_estimator": "yang_zhang",
+    "k_yz": 0.34,
+    "extra_scale_features": true,
+    "seasonality": false,
+    "calendar_har": true,
+    "har_halflife_days": [
+      1.0,
+      7.0,
+      30.0
+    ],
+    "rv_store": "",
+    "rv_halflife_bars": [
+      1.0,
+      5.0,
+      22.0
+    ],
+    "slot_season": false,
+    "slot_halflife_days": 28.0,
+    "slot_layout": "auto",
+    "funding_table": "",
+    "ladder": false,
+    "ladder_halflife_seconds": [
+      900.0,
+      3600.0,
+      14400.0,
+      86400.0,
+      604800.0,
+      2592000.0
+    ]
+  },
+  "label": {
+    "max_span_factor": 3.0,
+    "horizon_clock": "target_bars",
+    "execution_latency_seconds": 60.0,
+    "execution_price": "open",
+    "span_slack_seconds": 432000.0
+  },
+  "net": {
+    "family": "D",
+    "encoder": "tcn",
+    "d_model": 32,
+    "layers": 2,
+    "heads": 4,
+    "tcn_kernel": 3,
+    "tcn_dilations": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "patch_len": 8,
+    "r_latent": 16,
+    "r_target_latents": 2,
+    "k_attend": 32,
+    "summary_scales": [
+      1,
+      4,
+      16
+    ],
+    "lead_lags": [
+      1,
+      2,
+      3
+    ],
+    "pair_shrinkage": 10.0,
+    "a_lags": 5,
+    "a_top_pairs": 10,
+    "mixture_k": 4,
+    "mu_bound": 3.0,
+    "sigma_floor": 0.05,
+    "dropout": 0.4,
+    "gate_bias_init": -1.0,
+    "sigma_term_clip": 1.0,
+    "mode": "relational",
+    "scale_hidden": 32,
+    "scale_layers": 2,
+    "scale_dropout": 0.0,
+    "scale_hidden_splits": [],
+    "scale_har_skip": true,
+    "scale_pool_stats": [
+      "mean",
+      "median",
+      "p90",
+      "max"
+    ],
+    "context_dropout": 0.4,
+    "pair_min_obs": 20,
+    "cross_channel": true,
+    "cross_dim": 32,
+    "context_fusion": true,
+    "loc_mode": "structured",
+    "head_scale": "unit",
+    "scale_skip": "termstruct_q",
+    "query_basis": "fourier",
+    "head_shape": "pooled",
+    "scale_mlp": true,
+    "drift_mode": "zero",
+    "loc_signals": "relative_v2",
+    "loc_own": true,
+    "loc_own_obs": false,
+    "loc_funding": false,
+    "head_symmetric": true,
+    "scale_class": true,
+    "shape_state": true,
+    "rel": "xs",
+    "rel_stats": [
+      "z2",
+      "gk",
+      "f9",
+      "har1",
+      "ret",
+      "breadth",
+      "relative_strength",
+      "pv_relative"
+    ],
+    "rel_group": "calendar",
+    "rel_min_peers": 10,
+    "rel_fresh_bars": 1.5,
+    "rel_hidden": 256,
+    "rel_loc": true,
+    "rel_loc_bound": 0.15,
+    "rel_loc_own": false,
+    "rel_layers": 1,
+    "rel_bound": 0.5,
+    "rel_dropout": 0.0,
+    "context_pool": "none",
+    "scale_encoder": "transformer",
+    "scale_encoder_width": 32,
+    "scale_encoder_depth": 2,
+    "scale_encoder_bound": 0.5,
+    "scale_encoder_shape": true,
+    "scale_encoder_dropout": 0.4,
+    "scale_encoder_heads": 4,
+    "scale_encoder_ff_mult": 2,
+    "scale_encoder_ff_dim": 0,
+    "scale_encoder_latents": 8,
+    "scale_encoder_kernel": 3,
+    "scale_encoder_drop_path": 0.25,
+    "scale_encoder_pool_scales": [
+      1,
+      4,
+      16,
+      64,
+      256
+    ],
+    "scale_encoder_shape_bound": 1.0,
+    "scale_encoder_loc": true,
+    "scale_encoder_loc_bound": 0.01,
+    "scale_encoder_dir_feats": true,
+    "termstruct_halflives": [
+      2.0,
+      8.0,
+      32.0
+    ],
+    "query_fourier": 4,
+    "cat_dim": 8
+  },
+  "train": {
+    "seed": 11,
+    "max_epochs": 12,
+    "patience": 6,
+    "lr": 0.00015,
+    "weight_decay": 0.02,
+    "warmup_steps": 100,
+    "grad_clip": 1.0,
+    "w_nll": 0.5,
+    "w_crps": 1.5,
+    "deterministic": false,
+    "ema_decay": 0.985,
+    "gate_l1": 0.0,
+    "row_stride": 1,
+    "loc_l2": 0.0,
+    "loc_mean_l2": 10.0,
+    "selection_stride": 1,
+    "selection_max_rows": 0,
+    "selection_weights": "best_of",
+    "ckpt_every_steps": 0,
+    "param_groups": "structured",
+    "anchor_l2": 0.0,
+    "stage_a_epochs": 0,
+    "stage_a_lr": 0.0,
+    "dedupe_bars": true,
+    "anchor_phase": "fixed",
+    "rel_stage": "frozen_base",
+    "rel_l2": 0.35,
+    "rel_min_group_rows": 10000,
+    "rel_hidden_l2": 0.0,
+    "rel_fit_horizon": 0,
+    "rel_forward_gate": true,
+    "rel_gate_blocks": 3,
+    "rel_gate_se_mult": 1.0,
+    "rel_gate_block_days": 21,
+    "rel_gate_schedule": "coverage",
+    "rel_gate_direction": "no_worse",
+    "rel_selection_guard": "no_worse",
+    "rel_gate_holdout": 0.0,
+    "rel_gate_placebo_days": 0,
+    "rel_min_group_days": 0,
+    "loss_scale": "reference",
+    "loss_ref_ratio_max": 4.0,
+    "w_brier": 0.05,
+    "w_rank": 0.02,
+    "horizon_loss_power": 0.0,
+    "loc_lr_mult": 0.12,
+    "decay_loc": true
+  },
+  "calibration": {
+    "method": "conformal_quantile",
+    "bounds": [
+      0.5,
+      2.0
+    ],
+    "weights_version": "protocol_weights_v1",
+    "candidates": [],
+    "conformal_base": "sigma_scale",
+    "conformal_knots": 41,
+    "conformal_blocks": 10,
+    "conformal_fit_fraction": 0.8,
+    "conformal_prior_count": 50.0,
+    "conformal_min_rows": 200,
+    "coverage_levels": [
+      0.5,
+      0.8,
+      0.95
+    ],
+    "integration_points": 1024,
+    "integration_sigmas": 8.0,
+    "stack_window_days": 365.0,
+    "stack_min_rows": 200,
+    "stack_mult_bounds": [
+      0.25,
+      4.0
+    ],
+    "stack_check_blocks": 3,
+    "fit_rows": "anchors",
+    "fit_loss": "nll",
+    "forward_gate": false
+  },
+  "update": {
+    "lr": 0.0003,
+    "epochs": 5,
+    "replay_fraction": 0.5,
+    "validation_fraction": 0.2,
+    "gate": "strict",
+    "gate_se_mult": 2.0,
+    "forget_tol_se": 2.0,
+    "gate_block_days": 0,
+    "trainable": "all",
+    "anchor_l2": 0.0,
+    "grow": false,
+    "grow_trainable": "all",
+    "extend_range": false,
+    "forget_max": 0.0,
+    "gate_min_blocks": 2,
+    "accept_fraction": 0.0,
+    "min_history_bars": 200
+  },
+  "hpo": {
+    "n_trials": 60,
+    "sampler": "tpe",
+    "pruner": "median",
+    "workers": 1,
+    "storage": "sqlite",
+    "safety_factor": 1.5,
+    "objective_weights": "protocol_weights_v1",
+    "constraints": {
+      "max_coverage_err": 0.05,
+      "max_params": 5000000,
+      "max_vram_bytes": 8000000000
+    }
+  },
+  "budget": {
+    "k_full": 256,
+    "C_visit": 2048,
+    "bucket_cap": 512,
+    "cross_bucket_share": 0.3,
+    "target_chunk": 256,
+    "encode_chunk": 4096,
+    "max_vram_bytes": 16000000000,
+    "capacity_grid": {
+      "N": [
+        8,
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "L": [
+        64,
+        256
+      ]
+    }
+  },
+  "device": {
+    "force_exit_on_hang": false,
+    "name": "cpu"
+  },
+  "protocol": {
+    "seal_policy": "research",
+    "seal_daily": "2025-01-01T00:00:00+00:00",
+    "seal_intraday": "2025-07-01T00:00:00+00:00"
+  },
+  "artifact": {
+    "schema": "v1"
+  },
+  "forecast": {
+    "scope_mode": "grid"
+  },
+  "panels": [
+    {
+      "name": "pilot_daily",
+      "path": "__DATA_STORE_NOT_BOUND__",
+      "bar_seconds": 86400.0
+    }
+  ],
+  "split": {
+    "train_start": "2021-01-01T00:00:00+00:00",
+    "train_end": "2023-07-01T00:00:00+00:00",
+    "validation_start": "2023-07-01T00:00:00+00:00",
+    "validation_end": "2024-01-01T00:00:00+00:00"
+  }
+}

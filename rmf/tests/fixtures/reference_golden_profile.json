@@ -1,0 +1,35 @@
+{
+  "runtime": {
+    "system": "Windows",
+    "architecture": "AMD64",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "cpu_capability": "AVX2",
+    "python": "3.12.10",
+    "torch": "2.9.1+rocm7.2.1",
+    "packages": {
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "pyarrow": "26.0.0",
+      "scipy": "1.18.1"
+    },
+    "math_threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "torch_default_dtype": "torch.float32",
+    "torch_matmul_precision": "highest",
+    "mkldnn_enabled": true,
+    "mkldnn_deterministic": false,
+    "torch_cpu_dll_sha256": "7c1f463334a669782ee08eb7a8f8dca411310502902d4b24496453338cb61bf8"
+  },
+  "provenance": {
+    "verified_utc_date": "2026-11-20",
+    "source_commit": "80df767f8c4ed8f8c7826828723022d44ea7173e",
+    "identity_comparison_sha256": "56d9037b90e6c0ab7803cdd25f32df6426c10fe827d002791581fc4a12a60745",
+    "observed_windows": "Windows-11-10.0.26300-SP0",
+    "observed_pytest": "9.2.0"
+  }
+}

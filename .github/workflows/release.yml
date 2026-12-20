@@ -1,0 +1,122 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag_only:
+        description: Verify, squash and tag the previously synced model card
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && !inputs.tag_only
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Require a matching tag on this exact commit
+        run: |
+          tag="v$(python -c 'import runpy; print(runpy.run_path("rmf/src/rmf/_version.py")["__version__"])')"
+          git fetch origin "refs/tags/$tag:refs/tags/$tag"
+          test "$(git rev-list -1 "$tag")" = "$GITHUB_SHA"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install --upgrade pip build twine
+          python -m build rmf --outdir dist
+          python -m twine check dist/*
+      - name: Publish versioned packages once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" dist/* --title "LATVORA-1 $TAG" --notes-file CHANGELOG.md --verify-tag
+          fi
+
+  huggingface:
+    needs: build
+    if: always() && !cancelled() && github.ref == 'refs/heads/main' && (inputs.tag_only || needs.build.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - if: inputs.tag_only == false
+        uses: huggingface/hub-sync@0a256d5f9129c1073dcd6ed93daf1a501cf98462  # v0.4.0
+        with:
+          github_repo_id: ${{ github.repository }}
+          huggingface_repo_id: aci44/latvora
+          trusted_publishing: true
+          repo_type: model
+          private: true
+          subdirectory: hf
+          delete_removed: false
+
+      - name: Verify the exact GitHub release files before tagging the Hub revision
+        env:
+          TAG_ONLY: ${{ inputs.tag_only }}
+        run: |
+          tag="v$(python -c 'import runpy; print(runpy.run_path("rmf/src/rmf/_version.py")["__version__"])')"
+          git fetch origin "refs/tags/$tag:refs/tags/$tag"
+          git diff --exit-code "$tag" HEAD -- hf/
+          python -m pip install 'huggingface_hub==2.8.0'
+          python - "$tag" <<'PY'
+          from pathlib import Path
+          from huggingface_hub import HfApi, hf_hub_download
+          import os, subprocess, sys, tempfile
+          tag = sys.argv[1]
+          repo = "aci44/latvora"
+          api = HfApi()
+          head = api.model_info(repo).sha
+          names = {str(p.relative_to("hf")) for p in Path("hf").rglob("*") if p.is_file()}
+          if set(api.list_repo_files(repo, revision=head)) - {".gitattributes"} != names:
+              raise ValueError("Unexpected model repository file list")
+          for name in names:
+              if Path(hf_hub_download(repo, name, revision=head)).read_bytes() != (Path("hf") / name).read_bytes():
+                  raise ValueError(name)
+          tags = {t.name: t.target_commit for t in api.list_repo_refs(repo).tags}
+          single = len(api.list_repo_commits(repo)) == 1
+          if tag not in tags or tags[tag] != head or not single:
+              # Keep the Hub repository at one commit: the verified tree as a new root commit, tagged with the release.
+              from huggingface_hub._oidc import oidc_login
+              token = oidc_login(resource=repo)["access_token"]
+              print(f"::add-mask::{token}", flush=True)
+              with tempfile.TemporaryDirectory() as tmp:
+                  env = dict(os.environ, GIT_TERMINAL_PROMPT="0", HF_WRITE_TOKEN=token,
+                             GIT_AUTHOR_NAME="acinurettin-boop", GIT_COMMITTER_NAME="acinurettin-boop",
+                             GIT_AUTHOR_EMAIL="259112342+acinurettin-boop@users.noreply.github.com",
+                             GIT_COMMITTER_EMAIL="259112342+acinurettin-boop@users.noreply.github.com")
+                  helper = '!f() { if test "$1" = get; then echo username=aci44; echo "password=$HF_WRITE_TOKEN"; fi; }; f'
+                  def git(*args):
+                      return subprocess.check_output(["git", "-c", "credential.helper=", "-c", "credential.helper=" + helper,
+                                                      *args], cwd=tmp, text=True, env=env).strip()
+                  git("init", "--bare")
+                  git("remote", "add", "origin", f"https://huggingface.co/{repo}")
+                  git("fetch", "--depth=1", "origin", "main")
+                  if git("rev-parse", "FETCH_HEAD") != head:
+                      raise ValueError("Hub changed during verification")
+                  root = head if single else git("commit-tree", "FETCH_HEAD^{tree}", "-m", f"LATVORA-1 {tag}")
+                  try:
+                      if root != head:
+                          git("push", "--force", "origin", f"{root}:refs/heads/main")
+                      for old in tags:
+                          git("push", "origin", "--delete", f"refs/tags/{old}")
+                      git("push", "origin", f"{root}:refs/tags/{tag}")
+                  except subprocess.CalledProcessError:
+                      if os.environ["TAG_ONLY"] == "true":
+                          raise
+                      print(f"::warning::Hub files verified at {head}. One-commit history or tag update failed.")
+                      sys.exit(0)
+              head = root
+          if api.model_info(repo, revision=tag).sha != head:
+              raise ValueError("Tag points to another revision")
+          PY

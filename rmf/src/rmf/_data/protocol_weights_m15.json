@@ -1,0 +1,88 @@
+{
+ "effective_weights": {
+  "P-C15m|0|1": 0.0,
+  "P-C15m|0|16": 0.0,
+  "P-C15m|0|32": 0.0,
+  "P-C15m|0|4": 0.0,
+  "P-C15m|0|96": 0.0,
+  "P-C15m|1|1": 0.0,
+  "P-C15m|1|16": 0.3333333333333333,
+  "P-C15m|1|32": 0.0,
+  "P-C15m|1|4": 0.3333333333333333,
+  "P-C15m|1|96": 0.3333333333333333
+ },
+ "normalize": true,
+ "note": "15-minute panel P-C15m only (PROTOCOL section 3/4): within the panel the primary cells d=1, h in {4,16,96} are equal, every other cell weight 0. The frozen configs/protocol_weights.json (P-GLOBAL, P-C1h) is NOT changed; this file is passed with --weights for P-C15m runs. Defined by the PROTOCOL section 4 rule before any 15m result was seen.",
+ "panels": {
+  "P-C15m": {
+   "bar_seconds": 900.0,
+   "cells": [
+    {
+     "d": 0,
+     "h": 1,
+     "primary": false,
+     "weight": 0.0
+    },
+    {
+     "d": 0,
+     "h": 4,
+     "primary": false,
+     "weight": 0.0
+    },
+    {
+     "d": 0,
+     "h": 16,
+     "primary": false,
+     "weight": 0.0
+    },
+    {
+     "d": 0,
+     "h": 32,
+     "primary": false,
+     "weight": 0.0
+    },
+    {
+     "d": 0,
+     "h": 96,
+     "primary": false,
+     "weight": 0.0
+    },
+    {
+     "d": 1,
+     "h": 1,
+     "primary": false,
+     "weight": 0.0
+    },
+    {
+     "d": 1,
+     "h": 4,
+     "primary": true,
+     "weight": 0.3333333333333333
+    },
+    {
+     "d": 1,
+     "h": 16,
+     "primary": true,
+     "weight": 0.3333333333333333
+    },
+    {
+     "d": 1,
+     "h": 32,
+     "primary": false,
+     "weight": 0.0
+    },
+    {
+     "d": 1,
+     "h": 96,
+     "primary": true,
+     "weight": 0.3333333333333333
+    }
+   ],
+   "universe": "configs/universes/pilot_m15.json",
+   "weight": 1.0
+  }
+ },
+ "schema_version": "rmf-protocol-weights/v1",
+ "source": "PROTOCOL.md section 8 (balanced score) with the section 4 primary cells of the 15m panel (d=1, h in {4,16,96}); 2026-11-12",
+ "weights_version": "protocol_weights_m15_v1"
+}

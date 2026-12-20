@@ -1,0 +1,3694 @@
+{
+ "codes": {
+  "bars_contract": [
+   "BARS_AVAILABLE_AFTER_DECISION",
+   "BARS_AVAILABLE_BEFORE_CLOSE",
+   "BARS_AVAILABLE_NOT_MONOTONE",
+   "BARS_BAR_SECONDS_MISMATCH",
+   "BARS_CALENDAR_MISSING",
+   "BARS_CHANNELS",
+   "BARS_COLUMN_MISSING",
+   "BARS_COLUMN_UNKNOWN",
+   "BARS_DTYPE",
+   "BARS_DUPLICATE",
+   "BARS_EMPTY",
+   "BARS_FINE_INVALID",
+   "BARS_FINE_OUTSIDE_BAR",
+   "BARS_FRAMES_MISMATCH",
+   "BARS_HISTORY_TOO_SHORT",
+   "BARS_IRREGULAR",
+   "BARS_METADATA",
+   "BARS_NOT_FINITE",
+   "BARS_NOT_ORDERED",
+   "BARS_OHLC_INCONSISTENT",
+   "BARS_OHLC_PARTIAL",
+   "BARS_PEER_CONFLICT",
+   "BARS_PRICE_NOT_POSITIVE",
+   "BARS_RECEIVED_BEFORE_AVAILABLE",
+   "BARS_TIME_NAIVE",
+   "BARS_VOLUME_NEGATIVE"
+  ],
+  "controls": [
+   "LATVORA_CANCELLED",
+   "LATVORA_CHECKPOINT_INVALID",
+   "LATVORA_CONTROL_CALLBACK_FAILED"
+  ],
+  "decision": [
+   "DECISION_CALIBRATION_HASH_MISMATCH",
+   "DECISION_CALIBRATION_INVALID",
+   "DECISION_CALIBRATION_NONFINITE",
+   "DECISION_CALIBRATION_SINGULAR",
+   "DECISION_COST_INVALID",
+   "DECISION_COST_MISMATCH",
+   "DECISION_HOLDOUT_INVALID",
+   "DECISION_METHOD_UNSUPPORTED",
+   "DECISION_SCALE_INVALID",
+   "DECISION_SHAPE_INVALID",
+   "DECISION_SIDES_INVALID",
+   "DECISION_THRESHOLD_INVALID",
+   "DECISION_VALUE_INVALID"
+  ],
+  "forecast_distribution": [
+   "FORECAST_DISTRIBUTION_BUDGET_EXCEEDED",
+   "FORECAST_DISTRIBUTION_NONFINITE",
+   "FORECAST_DISTRIBUTION_SHAPE_INVALID",
+   "FORECAST_DISTRIBUTION_UNREPRESENTABLE",
+   "FORECAST_DISTRIBUTION_VALUE_INVALID"
+  ],
+  "model_core": [
+   "LATVORA_CALIBRATION_EMPTY_FOLD",
+   "LATVORA_CALIBRATION_INVALID",
+   "LATVORA_CALIBRATION_NONFINITE",
+   "LATVORA_FORECAST_SCHEMA_INVALID",
+   "LATVORA_PREDICTION_INVALID",
+   "LATVORA_READOUT_CLOCK_INVALID",
+   "LATVORA_READOUT_NONFINITE",
+   "LATVORA_READOUT_SCALE_INVALID",
+   "LATVORA_READOUT_SINGULAR",
+   "LATVORA_TRAINING_EMPTY_FOLD",
+   "LATVORA_TRAINING_GRADIENT_NONFINITE",
+   "LATVORA_TRAINING_INVALID",
+   "LATVORA_TRAINING_LOSS_NONFINITE",
+   "LATVORA_TRAINING_PREDICTION_INVALID",
+   "LATVORA_TRAINING_SCALE_INVALID",
+   "LATVORA_TRAINING_SCORE_NONFINITE"
+  ],
+  "quantile_calibration": [
+   "CALIBRATION_EVIDENCE_INSUFFICIENT",
+   "CALIBRATION_EVIDENCE_INVALID",
+   "CALIBRATION_HASH_MISMATCH",
+   "CALIBRATION_LEVELS_MISMATCH",
+   "CALIBRATION_METHOD_UNSUPPORTED",
+   "RECALIBRATE_ROWS_INSUFFICIENT"
+  ],
+  "status": [
+   "LATVORA_INSUFFICIENT_HISTORY",
+   "LATVORA_NO_CONTEXT_UNSUPPORTED",
+   "LATVORA_STALE_DATA",
+   "LATVORA_TARGET_NOT_CURRENT",
+   "LATVORA_UNKNOWN_TARGET",
+   "LATVORA_UNSUPPORTED_CLOCK",
+   "LATVORA_UNSUPPORTED_QUERY",
+   "LATVORA_UNSUPPORTED_SCOPE"
+  ]
+ },
+ "deprecations": [],
+ "modules": {
+  "rmf.bars_contract": {
+   "BARS_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "latvora-bars/v1"
+   },
+   "BarsRefusal": {
+    "bases": [
+     "ValueError",
+     "Exception",
+     "BaseException"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "reason"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "row"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "column"
+     }
+    ],
+    "kind": "class",
+    "methods": {}
+   },
+   "COLUMNS": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     "instrument_id",
+     "bar_close",
+     "available_at",
+     "close",
+     "open",
+     "high",
+     "low",
+     "volume",
+     "bar_seconds",
+     "received_at"
+    ]
+   },
+   "OPTIONAL_COLUMNS": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     "open",
+     "high",
+     "low",
+     "volume",
+     "bar_seconds",
+     "received_at"
+    ]
+   },
+   "REASONS": {
+    "keys": [
+     "BARS_AVAILABLE_AFTER_DECISION",
+     "BARS_AVAILABLE_BEFORE_CLOSE",
+     "BARS_AVAILABLE_NOT_MONOTONE",
+     "BARS_BAR_SECONDS_MISMATCH",
+     "BARS_CALENDAR_MISSING",
+     "BARS_CHANNELS",
+     "BARS_COLUMN_MISSING",
+     "BARS_COLUMN_UNKNOWN",
+     "BARS_DTYPE",
+     "BARS_DUPLICATE",
+     "BARS_EMPTY",
+     "BARS_FINE_INVALID",
+     "BARS_FINE_OUTSIDE_BAR",
+     "BARS_FRAMES_MISMATCH",
+     "BARS_HISTORY_TOO_SHORT",
+     "BARS_IRREGULAR",
+     "BARS_METADATA",
+     "BARS_NOT_FINITE",
+     "BARS_NOT_ORDERED",
+     "BARS_OHLC_INCONSISTENT",
+     "BARS_OHLC_PARTIAL",
+     "BARS_PEER_CONFLICT",
+     "BARS_PRICE_NOT_POSITIVE",
+     "BARS_RECEIVED_BEFORE_AVAILABLE",
+     "BARS_TIME_NAIVE",
+     "BARS_VOLUME_NEGATIVE"
+    ],
+    "kind": "constant",
+    "type": "dict"
+   },
+   "REQUIRED_COLUMNS": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     "instrument_id",
+     "bar_close",
+     "available_at",
+     "close"
+    ]
+   },
+   "ValidatedBars": {
+    "fields": [
+     "frame",
+     "bar_seconds",
+     "report"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "frame"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": "<factory>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "report"
+     }
+    ],
+    "kind": "class",
+    "methods": {}
+   },
+   "check_calendars": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "targets"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "calendar_of"
+     },
+     {
+      "default": "UNKNOWN",
+      "kind": "KEYWORD_ONLY",
+      "name": "unknown"
+     }
+    ]
+   },
+   "check_channels": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "channels"
+     }
+    ]
+   },
+   "check_history": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "n_bars"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "need"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "what"
+     }
+    ]
+   },
+   "minimum_history_for_artifact": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "art"
+     }
+    ]
+   },
+   "minimum_history_for_config": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "cfg"
+     }
+    ]
+   },
+   "minimum_history_for_profile": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "variant"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": "<required>",
+      "kind": "VAR_KEYWORD",
+      "name": "sized"
+     }
+    ]
+   },
+   "minimum_history_of": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "vol_warmup_bars"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "delays"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "horizon_max"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "history_free"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_observed"
+     }
+    ]
+   },
+   "to_ns": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "value"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "column"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "row"
+     }
+    ]
+   },
+   "validate_bars": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "table"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "bar_seconds"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "decision_time"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "ordered"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "labels"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "per_instrument"
+     }
+    ]
+   }
+  },
+  "rmf.controls": {
+   "CODE_CALLBACK": {
+    "kind": "constant",
+    "type": "str",
+    "value": "LATVORA_CONTROL_CALLBACK_FAILED"
+   },
+   "CODE_CANCELLED": {
+    "kind": "constant",
+    "type": "str",
+    "value": "LATVORA_CANCELLED"
+   },
+   "ControlCallbackError": {
+    "bases": [
+     "TrainingStopped",
+     "Exception",
+     "BaseException"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "callback"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "cause"
+     },
+     {
+      "default": "<required>",
+      "kind": "VAR_KEYWORD",
+      "name": "kw"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "to_dict": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     }
+    }
+   },
+   "EVENT_KEYS": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     "schema",
+     "phase",
+     "epoch",
+     "step",
+     "step_in_epoch",
+     "steps_per_epoch",
+     "stage",
+     "train_loss",
+     "train_loss_recent",
+     "selection_score",
+     "best_score",
+     "elapsed_s",
+     "checkpoint_written",
+     "checkpoint",
+     "out_dir"
+    ]
+   },
+   "PHASES": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     "prepare",
+     "fit_start",
+     "train_step",
+     "selection",
+     "epoch_end",
+     "stage_boundary",
+     "calibration",
+     "finalize",
+     "relational_cache",
+     "relational_gate",
+     "relational_fit",
+     "relational_selection",
+     "update_scoring",
+     "hpo_trial"
+    ]
+   },
+   "PROGRESS_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "latvora-progress/v1"
+   },
+   "TrainControls": {
+    "fields": [
+     "on_progress",
+     "should_stop",
+     "checkpoint_every_steps",
+     "progress_every_steps",
+     "created_at"
+    ],
+    "init": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "on_progress"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "should_stop"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "checkpoint_every_steps"
+     },
+     {
+      "default": 1,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "progress_every_steps"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "created_at"
+     }
+    ],
+    "kind": "class",
+    "methods": {}
+   },
+   "TrainingCancelled": {
+    "bases": [
+     "TrainingStopped",
+     "Exception",
+     "BaseException"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "phase"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "checkpoint"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "out_dir"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "resumable"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "last_event"
+     }
+    ],
+    "kind": "class",
+    "methods": {}
+   },
+   "TrainingStopped": {
+    "bases": [
+     "Exception",
+     "BaseException"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "message"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "phase"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "checkpoint"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "out_dir"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "resumable"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "last_event"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "to_dict": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     }
+    }
+   },
+   "active": {
+    "kind": "function",
+    "signature": []
+   },
+   "checkpoint_every": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "config_value"
+     }
+    ]
+   },
+   "created_at": {
+    "kind": "function",
+    "signature": []
+   },
+   "emit": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "phase"
+     },
+     {
+      "default": "<required>",
+      "kind": "VAR_KEYWORD",
+      "name": "fields"
+     }
+    ]
+   },
+   "last_event": {
+    "kind": "function",
+    "signature": []
+   },
+   "poll": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "phase"
+     }
+    ]
+   },
+   "session": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "controls"
+     }
+    ]
+   },
+   "wants_step": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "step"
+     }
+    ]
+   }
+  },
+  "rmf.decision": {
+   "DECISION_CALIBRATION_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "latvora-decision-calibration/v1"
+   },
+   "DECISION_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "latvora-decision/v1"
+   },
+   "DecisionCalibration": {
+    "fields": [
+     "long",
+     "short",
+     "expected",
+     "sides",
+     "p_min",
+     "min_trade_rows",
+     "profitability",
+     "available_from_ns",
+     "revision"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "long"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "short"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "expected"
+     },
+     {
+      "default": "BOTH",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "sides"
+     },
+     {
+      "default": 0.5,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "p_min"
+     },
+     {
+      "default": 100,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "min_trade_rows"
+     },
+     {
+      "default": "<factory>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "profitability"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "available_from_ns"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "apply": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "surf"
+       }
+      ]
+     },
+     "as_document": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "evaluate_profitability": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "surf"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "realised_bps"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "asof"
+       },
+       {
+        "default": "<required>",
+        "kind": "KEYWORD_ONLY",
+        "name": "label_available"
+       }
+      ]
+     },
+     "fit": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "surf"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "realised_bps"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "asof"
+       },
+       {
+        "default": 0.3333333333333333,
+        "kind": "KEYWORD_ONLY",
+        "name": "holdout"
+       },
+       {
+        "default": 100,
+        "kind": "KEYWORD_ONLY",
+        "name": "min_rows"
+       },
+       {
+        "default": null,
+        "kind": "KEYWORD_ONLY",
+        "name": "label_available"
+       },
+       {
+        "default": "BOTH",
+        "kind": "KEYWORD_ONLY",
+        "name": "sides"
+       },
+       {
+        "default": 0.5,
+        "kind": "KEYWORD_ONLY",
+        "name": "p_min"
+       },
+       {
+        "default": 100,
+        "kind": "KEYWORD_ONLY",
+        "name": "min_trade_rows"
+       },
+       {
+        "default": "('identity', 'linear', 'climatology', 'linear_zero')",
+        "kind": "KEYWORD_ONLY",
+        "name": "expected_methods"
+       },
+       {
+        "default": "('identity', 'platt', 'climatology')",
+        "kind": "KEYWORD_ONLY",
+        "name": "probability_methods"
+       }
+      ]
+     },
+     "from_document": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "doc"
+       }
+      ]
+     },
+     "from_json": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "raw"
+       }
+      ]
+     },
+     "is_serving_at": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "asof_ns"
+       }
+      ]
+     },
+     "is_side_enabled": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "side"
+       }
+      ]
+     },
+     "summary": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "to_json": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     }
+    }
+   },
+   "DecisionError": {
+    "bases": [
+     "ValueError",
+     "Exception",
+     "BaseException"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "code"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "detail"
+     }
+    ],
+    "kind": "class",
+    "methods": {}
+   },
+   "EXPECTED_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "latvora-net-expected-calibration/v1"
+   },
+   "ExpectedReturnCalibration": {
+    "fields": [
+     "cost_bps",
+     "method",
+     "params",
+     "rows",
+     "held_out_mse",
+     "revision"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "cost_bps"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "method"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "params"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rows"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "held_out_mse"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "apply": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "mean_bps"
+       }
+      ]
+     },
+     "as_document": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "fit": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "mean_bps"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "realised_bps"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "asof"
+       },
+       {
+        "default": "<required>",
+        "kind": "KEYWORD_ONLY",
+        "name": "cost_bps"
+       },
+       {
+        "default": 0.3333333333333333,
+        "kind": "KEYWORD_ONLY",
+        "name": "holdout"
+       },
+       {
+        "default": 100,
+        "kind": "KEYWORD_ONLY",
+        "name": "min_rows"
+       },
+       {
+        "default": null,
+        "kind": "KEYWORD_ONLY",
+        "name": "label_available"
+       },
+       {
+        "default": "('identity', 'linear', 'climatology', 'linear_zero')",
+        "kind": "KEYWORD_ONLY",
+        "name": "methods"
+       }
+      ]
+     },
+     "from_document": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "doc"
+       }
+      ]
+     },
+     "from_json": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "raw"
+       }
+      ]
+     },
+     "skill_score": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "to_json": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     }
+    }
+   },
+   "NetProbabilityCalibration": {
+    "fields": [
+     "side",
+     "cost_bps",
+     "method",
+     "params",
+     "rows",
+     "held_out_brier",
+     "revision"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "side"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "cost_bps"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "method"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "params"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rows"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "held_out_brier"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "apply": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "p"
+       }
+      ]
+     },
+     "as_document": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "fit": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "side"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "p"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "outcome"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "asof"
+       },
+       {
+        "default": "<required>",
+        "kind": "KEYWORD_ONLY",
+        "name": "cost_bps"
+       },
+       {
+        "default": 0.3333333333333333,
+        "kind": "KEYWORD_ONLY",
+        "name": "holdout"
+       },
+       {
+        "default": 100,
+        "kind": "KEYWORD_ONLY",
+        "name": "min_rows"
+       },
+       {
+        "default": null,
+        "kind": "KEYWORD_ONLY",
+        "name": "label_available"
+       },
+       {
+        "default": "('identity', 'platt', 'climatology')",
+        "kind": "KEYWORD_ONLY",
+        "name": "methods"
+       }
+      ]
+     },
+     "from_document": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "doc"
+       }
+      ]
+     },
+     "from_json": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "raw"
+       }
+      ]
+     },
+     "gate": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "p"
+       },
+       {
+        "default": 0.5,
+        "kind": "KEYWORD_ONLY",
+        "name": "p_min"
+       },
+       {
+        "default": 0.2,
+        "kind": "KEYWORD_ONLY",
+        "name": "max_width"
+       }
+      ]
+     },
+     "interval": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "p"
+       }
+      ]
+     },
+     "skill_score": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "to_json": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     }
+    }
+   },
+   "PROBABILITY_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "latvora-net-probability-calibration/v1"
+   },
+   "decide": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "surf"
+     },
+     {
+      "default": 0.5,
+      "kind": "KEYWORD_ONLY",
+      "name": "p_min"
+     },
+     {
+      "default": "BOTH",
+      "kind": "KEYWORD_ONLY",
+      "name": "sides"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "asof"
+     }
+    ]
+   },
+   "decide_with_details": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "surf"
+     },
+     {
+      "default": 0.5,
+      "kind": "KEYWORD_ONLY",
+      "name": "p_min"
+     },
+     {
+      "default": "BOTH",
+      "kind": "KEYWORD_ONLY",
+      "name": "sides"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "asof"
+     }
+    ]
+   },
+   "surface": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "p_long"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "p_short"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "mean_bps"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "cost_bps"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "baseline_mean_bps"
+     }
+    ]
+   },
+   "surface_diagnostics": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "surf"
+     },
+     {
+      "default": 0.5,
+      "kind": "KEYWORD_ONLY",
+      "name": "p_min"
+     },
+     {
+      "default": "BOTH",
+      "kind": "KEYWORD_ONLY",
+      "name": "sides"
+     }
+    ]
+   },
+   "surface_from_mixture": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "log_weights"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "loc"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "scale"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "cost_bps"
+     }
+    ]
+   },
+   "surface_from_pool": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "pool"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "cost_bps"
+     }
+    ]
+   }
+  },
+  "rmf.deprecation": {
+   "Deprecation": {
+    "fields": [
+     "name",
+     "kind",
+     "since",
+     "remove_in",
+     "replacement",
+     "reason"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "name"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "kind"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "since"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "remove_in"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "replacement"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "reason"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "message": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "to_dict": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     }
+    }
+   },
+   "DeprecationRuleError": {
+    "bases": [
+     "ValueError",
+     "Exception",
+     "BaseException"
+    ],
+    "init": "<no signature>",
+    "kind": "class",
+    "methods": {}
+   },
+   "REGISTRY": {
+    "keys": [],
+    "kind": "constant",
+    "type": "dict"
+   },
+   "deprecate_name": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "module"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "attribute"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "since"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "remove_in"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "replacement"
+     },
+     {
+      "default": "",
+      "kind": "KEYWORD_ONLY",
+      "name": "reason"
+     }
+    ]
+   },
+   "deprecated": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "since"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "remove_in"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "replacement"
+     },
+     {
+      "default": "",
+      "kind": "KEYWORD_ONLY",
+      "name": "reason"
+     }
+    ]
+   },
+   "registry_snapshot": {
+    "kind": "function",
+    "signature": []
+   }
+  },
+  "rmf.latvora": {
+   "LatvoraError": {
+    "bases": [
+     "ValueError",
+     "Exception",
+     "BaseException"
+    ],
+    "init": "<no signature>",
+    "kind": "class",
+    "methods": {}
+   },
+   "RELEASE": {
+    "kind": "constant",
+    "type": "str",
+    "value": "LATVORA-1"
+   },
+   "VARIANTS": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     "SELF",
+     "REL"
+    ]
+   },
+   "continuation_keys": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "cfg"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "extra"
+     }
+    ]
+   },
+   "evidence": {
+    "kind": "function",
+    "signature": []
+   },
+   "feedback": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "parent"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "ledger"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_path"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "asof"
+     },
+     {
+      "default": "live",
+      "kind": "KEYWORD_ONLY",
+      "name": "evidence"
+     },
+     {
+      "default": "scrps",
+      "kind": "KEYWORD_ONLY",
+      "name": "metric"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_rows"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_blocks"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "full_blocks"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "forward_blocks"
+     },
+     {
+      "default": 0.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_gain"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "apply_span_rule"
+     }
+    ]
+   },
+   "feedback_cycle": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "parent"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "ledger"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "candidate_path"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "asof"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "independent_only"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "monitor_thresholds"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "calibration_thresholds"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "update_request"
+     }
+    ]
+   },
+   "fine_tune": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "parent"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "out_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "what_is_new"
+     },
+     {
+      "default": "all",
+      "kind": "KEYWORD_ONLY",
+      "name": "trainable"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "config"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "extra"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store_path"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "weights"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "rows"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "hooks"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "resume"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "controls"
+     }
+    ]
+   },
+   "fine_tune_space": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "variant"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "size"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rel_size"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "policy"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "dims"
+     }
+    ]
+   },
+   "hpo_space": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "variant"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "size"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rel_size"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "policy"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "dims"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "preset"
+     }
+    ]
+   },
+   "inspect": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+     }
+    ]
+   },
+   "make_bundle": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "members"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_path"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "variant"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "routing"
+     }
+    ]
+   },
+   "make_multires_final": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "stages"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_path"
+     },
+     {
+      "default": 3,
+      "kind": "KEYWORD_ONLY",
+      "name": "expected_seeds"
+     }
+    ]
+   },
+   "minimum_history": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "variant"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "config"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "artifact"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "rel_size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "policy"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "preset"
+     }
+    ]
+   },
+   "monitor": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "ledger"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "model_id"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "asof"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "evidence"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "artifact"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "independent_only"
+     },
+     {
+      "default": "<required>",
+      "kind": "VAR_KEYWORD",
+      "name": "thresholds"
+     }
+    ]
+   },
+   "plan": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "variant"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "rel_size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "policy"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "dims"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "external"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "sources"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "binding"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "build"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "preset"
+     }
+    ]
+   },
+   "predict": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "artifacts"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "targets"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "asof"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "queries"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "context"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "sources"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "history_bars"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "issued_at"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "limits"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "scope_mode"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "include_distribution"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "ledger"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "stable_cpu"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "include_learned_direction"
+     }
+    ]
+   },
+   "predict_bundle": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bundle"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "targets"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "asof"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "horizon_seconds"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": 0.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "delay_seconds"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "threshold_bps"
+     },
+     {
+      "default": 0.8,
+      "kind": "KEYWORD_ONLY",
+      "name": "confidence"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "context"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "issued_at"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "limits"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "include_distribution"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "ledger"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "stable_cpu"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "sources"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "scope_mode"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "include_learned_direction"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "registry"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "require_promoted"
+     }
+    ]
+   },
+   "profile": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "variant"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "external"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "sources"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "binding"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "rel_size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "policy"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "dims"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "preset"
+     }
+    ]
+   },
+   "promote": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "registry_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "model_id"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "actor"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "reason"
+     }
+    ]
+   },
+   "protocol_weights": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "config"
+     },
+     {
+      "default": null,
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "weights"
+     }
+    ]
+   },
+   "register": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "registry_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "path"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "variant"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "actor"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "note"
+     }
+    ]
+   },
+   "resume": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "out_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "device"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "weights"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "hooks"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "controls"
+     }
+    ]
+   },
+   "rollback": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "registry_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "model_id"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "actor"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "reason"
+     }
+    ]
+   },
+   "settle": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "ledger"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "received_at"
+     }
+    ]
+   },
+   "train": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "variant"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "panels"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "split"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "out_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "external"
+     },
+     {
+      "default": 11,
+      "kind": "KEYWORD_ONLY",
+      "name": "seed"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "extra"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "weights"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "hooks"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "self_artifact"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "rel_size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "policy"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "dims"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "controls"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "init_from"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "preset"
+     }
+    ]
+   },
+   "train_relational": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "self_artifact"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "out_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "config"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "extra"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "weights"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "rel_size"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "policy"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "dims"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "controls"
+     }
+    ]
+   },
+   "update": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "parent"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "out_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "new_start"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "new_end"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "old_eval_start"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "old_eval_end"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "config"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "extra"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store_path"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "weights"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "hooks"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "resume"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "controls"
+     }
+    ]
+   },
+   "update_seed_ensemble": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "parents"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "out_dir"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "new_start"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "new_end"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "old_eval_start"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "old_eval_end"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "configs"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "extra"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "store_path"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "weights"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "resume"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "controls"
+     }
+    ]
+   },
+   "validate_bars": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bars"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "bar_seconds"
+     },
+     {
+      "default": "SELF",
+      "kind": "KEYWORD_ONLY",
+      "name": "variant"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "decision_time"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "instruments"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "ordered"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "need"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "config"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "preset"
+     }
+    ]
+   },
+   "validate_ensemble_from_store": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "manifest"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "store"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "old_anchors"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "new_anchors"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "eval_cutoff"
+     },
+     {
+      "default": "cpu",
+      "kind": "KEYWORD_ONLY",
+      "name": "device"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "context"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "sources"
+     },
+     {
+      "default": false,
+      "kind": "KEYWORD_ONLY",
+      "name": "stable_cpu"
+     },
+     {
+      "default": 20,
+      "kind": "KEYWORD_ONLY",
+      "name": "lookback"
+     },
+     {
+      "default": 256,
+      "kind": "KEYWORD_ONLY",
+      "name": "max_rows"
+     },
+     {
+      "default": 3,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_blocks"
+     },
+     {
+      "default": 7,
+      "kind": "KEYWORD_ONLY",
+      "name": "block_days"
+     },
+     {
+      "default": 1.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "gain_se_mult"
+     },
+     {
+      "default": 1.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "forget_se_mult"
+     },
+     {
+      "default": 0.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "forget_max"
+     }
+    ]
+   },
+   "validate_seed_ensemble_candidate": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "manifest"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "old_rows"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "new_rows"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "eval_cutoff"
+     },
+     {
+      "default": 3,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_blocks"
+     },
+     {
+      "default": 7,
+      "kind": "KEYWORD_ONLY",
+      "name": "block_days"
+     },
+     {
+      "default": 1.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "gain_se_mult"
+     },
+     {
+      "default": 1.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "forget_se_mult"
+     },
+     {
+      "default": 0.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "forget_max"
+     }
+    ]
+   },
+   "validate_store": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "data"
+     },
+     {
+      "default": "SELF",
+      "kind": "KEYWORD_ONLY",
+      "name": "variant"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "need"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "config"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "preset"
+     }
+    ]
+   }
+  },
+  "rmf.quantile_calibration": {
+   "CALIBRATION_METHOD": {
+    "kind": "constant",
+    "type": "str",
+    "value": "PER_LEVEL_RESIDUAL_QUANTILE_OFFSET.v1"
+   },
+   "CalibrationError": {
+    "bases": [
+     "ValueError",
+     "Exception",
+     "BaseException"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "code"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "detail"
+     }
+    ],
+    "kind": "class",
+    "methods": {}
+   },
+   "GUARD_METHOD": {
+    "kind": "constant",
+    "type": "str",
+    "value": "COVERAGE_CONDITIONAL_HOLDOUT_OFFSET.v1"
+   },
+   "HARD_MINIMUM_ROWS": {
+    "kind": "constant",
+    "type": "int",
+    "value": 50
+   },
+   "MIN_CALIBRATION_ROWS": {
+    "kind": "constant",
+    "type": "int",
+    "value": 100
+   },
+   "QUANTILE_CALIBRATION_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "quantile-calibration/v1"
+   },
+   "QuantileOffsets": {
+    "fields": [
+     "levels",
+     "offsets_bps",
+     "rows",
+     "coverage_before",
+     "coverage_after",
+     "revision"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "levels"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "offsets_bps"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rows"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coverage_before"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "coverage_after"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "apply": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "levels"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "values"
+       }
+      ]
+     },
+     "apply_with_repair": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "levels"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "values"
+       }
+      ]
+     },
+     "as_document": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "from_document": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "document"
+       }
+      ]
+     }
+    }
+   },
+   "RECALIBRATION_METHOD": {
+    "kind": "constant",
+    "type": "str",
+    "value": "QUANTILE_OFFSET_SHIFT"
+   },
+   "fit_offsets": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "levels"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "forecasts"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "realised"
+     },
+     {
+      "default": 100,
+      "kind": "KEYWORD_ONLY",
+      "name": "minimum_rows"
+     }
+    ]
+   },
+   "fit_offsets_guarded": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "levels"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "forecasts"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "realised"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "asof"
+     },
+     {
+      "default": 0.3333333333333333,
+      "kind": "KEYWORD_ONLY",
+      "name": "holdout"
+     },
+     {
+      "default": 1.96,
+      "kind": "KEYWORD_ONLY",
+      "name": "z_crit"
+     },
+     {
+      "default": 8.0,
+      "kind": "KEYWORD_ONLY",
+      "name": "shrink"
+     },
+     {
+      "default": 86400000000000,
+      "kind": "KEYWORD_ONLY",
+      "name": "block_ns"
+     },
+     {
+      "default": 100,
+      "kind": "KEYWORD_ONLY",
+      "name": "minimum_rows"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "label_available"
+     }
+    ]
+   },
+   "mean_pinball_loss": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "levels"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "forecasts"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "realised"
+     }
+    ]
+   },
+   "quantile_coverage": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "levels"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "forecasts"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "realised"
+     }
+    ]
+   },
+   "recalibration_outcome": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "levels"
+     },
+     {
+      "default": "<required>",
+      "kind": "KEYWORD_ONLY",
+      "name": "fit"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "held_out"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "parent"
+     },
+     {
+      "default": 50,
+      "kind": "KEYWORD_ONLY",
+      "name": "hard_minimum"
+     },
+     {
+      "default": 100,
+      "kind": "KEYWORD_ONLY",
+      "name": "recommended_minimum"
+     },
+     {
+      "default": null,
+      "kind": "KEYWORD_ONLY",
+      "name": "extra_parameters"
+     },
+     {
+      "default": true,
+      "kind": "KEYWORD_ONLY",
+      "name": "held_out_parent_available"
+     }
+    ]
+   },
+   "row_check": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rows"
+     },
+     {
+      "default": 50,
+      "kind": "KEYWORD_ONLY",
+      "name": "hard_minimum"
+     },
+     {
+      "default": 100,
+      "kind": "KEYWORD_ONLY",
+      "name": "recommended_minimum"
+     }
+    ]
+   }
+  },
+  "rmf.relative_head": {
+   "DEFAULT_LEVELS": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     0.05,
+     0.1,
+     0.25,
+     0.5,
+     0.75,
+     0.9,
+     0.95
+    ]
+   },
+   "MIN_HEAD_ROWS": {
+    "kind": "constant",
+    "type": "int",
+    "value": 500
+   },
+   "RELATIVE_HEAD_SCHEMA": {
+    "kind": "constant",
+    "type": "str",
+    "value": "latvora-relative-head/v1"
+   },
+   "RelativeLocationHead": {
+    "fields": [
+     "theta",
+     "levels",
+     "admitted",
+     "rows",
+     "times",
+     "check_pinball_none_bps",
+     "check_pinball_head_bps",
+     "revision"
+    ],
+    "init": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "theta"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "levels"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "admitted"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "rows"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "times"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "check_pinball_none_bps"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "check_pinball_head_bps"
+     }
+    ],
+    "kind": "class",
+    "methods": {
+     "apply": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "law"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "x"
+       },
+       {
+        "default": 1.0,
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "scale"
+       }
+      ]
+     },
+     "as_document": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       }
+      ]
+     },
+     "from_document": {
+      "binding": "classmethod",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "cls"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "document"
+       }
+      ]
+     },
+     "shift": {
+      "binding": "instance",
+      "signature": [
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "self"
+       },
+       {
+        "default": "<required>",
+        "kind": "POSITIONAL_OR_KEYWORD",
+        "name": "x"
+       }
+      ]
+     }
+    }
+   },
+   "SPANS": {
+    "kind": "constant",
+    "type": "tuple",
+    "value": [
+     1,
+     3,
+     6
+    ]
+   },
+   "fit_relative_head": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "x"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "quantiles"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "realised"
+     },
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "asof"
+     },
+     {
+      "default": "(0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95)",
+      "kind": "KEYWORD_ONLY",
+      "name": "levels"
+     },
+     {
+      "default": 0.3333333333333333,
+      "kind": "KEYWORD_ONLY",
+      "name": "holdout"
+     },
+     {
+      "default": 500,
+      "kind": "KEYWORD_ONLY",
+      "name": "minimum_rows"
+     }
+    ]
+   },
+   "relative_innovations": {
+    "kind": "function",
+    "signature": [
+     {
+      "default": "<required>",
+      "kind": "POSITIONAL_OR_KEYWORD",
+      "name": "log_close"
+     },
+     {
+      "default": 252,
+      "kind": "KEYWORD_ONLY",
+      "name": "window"
+     },
+     {
+      "default": 6,
+      "kind": "KEYWORD_ONLY",
+      "name": "lag"
+     },
+     {
+      "default": 8,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_peers"
+     },
+     {
+      "default": 8,
+      "kind": "KEYWORD_ONLY",
+      "name": "min_count"
+     }
+    ]
+   }
+  }
+ },
+ "release_line": "1",
+ "schema": "latvora-public-api/v1",
+ "schemas": {
+  "artifact_schema_external": "v2",
+  "bars_contract": "latvora-bars/v1",
+  "decision": "latvora-decision/v1",
+  "decision_calibration": "latvora-decision-calibration/v1",
+  "evidence": "latvora-evidence/v1",
+  "facade_report": "latvora1-facade/v1",
+  "feedback": "rmf-feedback/v1",
+  "fine_tune_space": "latvora1-fine-tune-space/v1",
+  "forecast_key": "latvora-forecast-key/v1",
+  "hpo_space": "latvora1-hpo-space/v1",
+  "net_expected_calibration": "latvora-net-expected-calibration/v1",
+  "net_probability_calibration": "latvora-net-probability-calibration/v1",
+  "profile": "latvora1-profile/v1",
+  "progress": "latvora-progress/v1",
+  "public_api": "latvora-public-api/v1",
+  "quantile_calibration": "quantile-calibration/v1",
+  "quantile_calibration_method": "PER_LEVEL_RESIDUAL_QUANTILE_OFFSET.v1",
+  "quantile_guard_method": "COVERAGE_CONDITIONAL_HOLDOUT_OFFSET.v1",
+  "recalibration_method": "QUANTILE_OFFSET_SHIFT",
+  "relative_head": "latvora-relative-head/v1"
+ }
+}

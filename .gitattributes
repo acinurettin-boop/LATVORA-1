@@ -1,0 +1,4 @@
+* text=auto
+*.npz binary
+*.rmf binary
+*.json text eol=lf

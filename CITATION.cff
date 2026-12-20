@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use LATVORA in research, please cite it as below."
+title: "LATVORA: a trainable probabilistic forecaster of market returns"
+type: software
+authors:
+  - alias: acinurettin-boop
+version: 1.42.2
+date-released: 2026-12-20
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0/"
+repository-code: "https://github.com/acinurettin-boop/LATVORA-1"
+keywords:
+  - probabilistic forecasting
+  - time series
+  - calibration
+  - finance

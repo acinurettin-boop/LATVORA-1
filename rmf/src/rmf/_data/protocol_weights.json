@@ -1,0 +1,179 @@
+{
+  "effective_weights": {
+    "P-C1h|0|1": 0.0,
+    "P-C1h|0|12": 0.0,
+    "P-C1h|0|24": 0.0,
+    "P-C1h|0|4": 0.0,
+    "P-C1h|0|48": 0.0,
+    "P-C1h|1|1": 0.16666666666666666,
+    "P-C1h|1|12": 0.0,
+    "P-C1h|1|24": 0.16666666666666666,
+    "P-C1h|1|4": 0.16666666666666666,
+    "P-C1h|1|48": 0.0,
+    "P-GLOBAL|0|1": 0.0,
+    "P-GLOBAL|0|10": 0.0,
+    "P-GLOBAL|0|2": 0.0,
+    "P-GLOBAL|0|21": 0.0,
+    "P-GLOBAL|0|3": 0.0,
+    "P-GLOBAL|0|5": 0.0,
+    "P-GLOBAL|1|1": 0.16666666666666666,
+    "P-GLOBAL|1|10": 0.0,
+    "P-GLOBAL|1|2": 0.0,
+    "P-GLOBAL|1|21": 0.16666666666666666,
+    "P-GLOBAL|1|3": 0.0,
+    "P-GLOBAL|1|5": 0.16666666666666666
+  },
+  "normalize": true,
+  "note": "panel weights are equal; within a panel the primary cells (PROTOCOL 4) are equal and all other (d,h) cells have weight 0 for selection/calibration/HPO (still reported). effective weight of cell = panel_weight * cell_weight; scorer renormalizes over cells actually present. Pilot evaluates daily [[1,1],[1,5],[1,21],[0,1],[0,5],[0,21]] and hourly [[1,1],[1,4],[1,24],[0,1],[0,4],[0,24]] (PLAN 7); all primary cells are included.",
+  "panels": {
+    "P-C1h": {
+      "bar_seconds": 3600.0,
+      "cells": [
+        {
+          "d": 0,
+          "h": 1,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 4,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 12,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 24,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 48,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 1,
+          "h": 1,
+          "primary": true,
+          "weight": 0.3333333333333333
+        },
+        {
+          "d": 1,
+          "h": 4,
+          "primary": true,
+          "weight": 0.3333333333333333
+        },
+        {
+          "d": 1,
+          "h": 12,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 1,
+          "h": 24,
+          "primary": true,
+          "weight": 0.3333333333333333
+        },
+        {
+          "d": 1,
+          "h": 48,
+          "primary": false,
+          "weight": 0.0
+        }
+      ],
+      "universe": "configs/universes/pilot_hourly.json",
+      "weight": 0.5
+    },
+    "P-GLOBAL": {
+      "bar_seconds": 86400.0,
+      "cells": [
+        {
+          "d": 0,
+          "h": 1,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 2,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 3,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 5,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 10,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 0,
+          "h": 21,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 1,
+          "h": 1,
+          "primary": true,
+          "weight": 0.3333333333333333
+        },
+        {
+          "d": 1,
+          "h": 2,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 1,
+          "h": 3,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 1,
+          "h": 5,
+          "primary": true,
+          "weight": 0.3333333333333333
+        },
+        {
+          "d": 1,
+          "h": 10,
+          "primary": false,
+          "weight": 0.0
+        },
+        {
+          "d": 1,
+          "h": 21,
+          "primary": true,
+          "weight": 0.3333333333333333
+        }
+      ],
+      "universe": "configs/universes/pilot_daily.json",
+      "weight": 0.5
+    }
+  },
+  "schema_version": "rmf-protocol-weights/v1",
+  "source": "PROTOCOL.md section 8 (balanced score L = sum_panel sum_(d,h) w * mean sCRPS)",
+  "weights_version": "protocol_weights_v1"
+}
