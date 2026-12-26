@@ -17,8 +17,9 @@ tags:
 LATVORA-1 is a trainable **probabilistic forecaster of market returns**. It predicts the full distribution of the
 future log return of an instrument at several delays and horizons. Output is a calibrated Gaussian mixture.
 
-**This repository holds no trained weights.** It is the model card and the versioned release profiles
-(`configs/`). The code is at [github.com/acinurettin-boop/LATVORA-1](https://github.com/acinurettin-boop/LATVORA-1). You
+**This repository holds no trained weights.** Example weights for crypto 4 h bars are in the
+[GitHub releases](https://github.com/0xaci/LATVORA-1/releases/tag/weights-crypto-4h-v1). It is the model card and the versioned release profiles
+(`configs/`). The code is at [github.com/0xaci/LATVORA-1](https://github.com/0xaci/LATVORA-1). You
 train the model on your own data.
 
 ## Model details
@@ -46,7 +47,7 @@ train the model on your own data.
 
 ## Training data
 
-None is distributed. LATVORA ships no market data and no weights. Your data provider's terms apply to models you
+None is distributed here. Your data provider's terms apply to models you
 train.
 
 ## Evaluation
@@ -55,18 +56,19 @@ Development runs on private data showed lower sCRPS than a linear HAR volatility
 1-hour members in two periods, and for the daily member in one of three periods. Daily direction skill was
 indistinguishable from chance in a five-year rolling-origin evaluation. A gain of REL over SELF was not shown, and
 profitability was not measured. Details and limits:
-[docs/evaluation.md](https://github.com/acinurettin-boop/LATVORA-1/blob/main/docs/evaluation.md).
+[docs/evaluation.md](https://github.com/0xaci/LATVORA-1/blob/main/docs/evaluation.md).
 
 ## Limitations and risks
 
 * Market regimes change; past calibration does not guarantee future calibration.
 * Direction forecasts are near chance; do not read `P(up)` as a trading signal.
-* Bar sizes other than 15 m, 1 h and 1 d were not separately validated.
+* The 4 h example weights did not beat HAR or GARCH volatility methods overall. The 1 m and 5 m sizes were not
+  separately validated.
 
 ## How to use
 
 ```bash
-pip install "latvora[cpu] @ git+https://github.com/acinurettin-boop/LATVORA-1@v1.42.2#subdirectory=rmf"
+pip install "latvora[cpu] @ git+https://github.com/0xaci/LATVORA-1@v1.42.2#subdirectory=rmf"
 python -m rmf.smoke --bars 3600
 ```
 
@@ -77,16 +79,16 @@ See the repository's `examples/` folder for training and prediction.
 Source-available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Noncommercial use, including by
 noncommercial organizations, is allowed. Any commercial use, by anyone, requires a separate commercial license: ask
 in the **Commercial licensing** category of
-[GitHub Discussions](https://github.com/acinurettin-boop/LATVORA-1/discussions).
+[GitHub Discussions](https://github.com/0xaci/LATVORA-1/discussions).
 
 ## Citation
 
 ```bibtex
 @software{latvora_2026,
-  author  = {acinurettin-boop},
+  author  = {0xaci},
   title   = {LATVORA: a trainable probabilistic forecaster of market returns},
   version = {1.42.2},
   year    = {2026},
-  url     = {https://github.com/acinurettin-boop/LATVORA-1}
+  url     = {https://github.com/0xaci/LATVORA-1}
 }
 ```

@@ -14,11 +14,11 @@ holder.** This applies to companies and to individuals. Examples include:
 ## How to ask
 
 Open a thread in the **Commercial licensing** category of
-[GitHub Discussions](https://github.com/acinurettin-boop/LATVORA-1/discussions). Describe the intended use, the scale,
+[GitHub Discussions](https://github.com/0xaci/LATVORA-1/discussions). Describe the intended use, the scale,
 and whether you need modification or redistribution rights. Do not post confidential information in a public thread;
 a private channel can be arranged after first contact.
 
 No commercial rights are granted by this file, by a discussion thread, or by any statement other than a signed
 license agreement.
 
-Copyright (c) 2026 acinurettin-boop.
+Copyright (c) 2026 0xaci.

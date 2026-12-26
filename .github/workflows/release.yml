@@ -92,9 +92,9 @@ jobs:
               print(f"::add-mask::{token}", flush=True)
               with tempfile.TemporaryDirectory() as tmp:
                   env = dict(os.environ, GIT_TERMINAL_PROMPT="0", HF_WRITE_TOKEN=token,
-                             GIT_AUTHOR_NAME="acinurettin-boop", GIT_COMMITTER_NAME="acinurettin-boop",
-                             GIT_AUTHOR_EMAIL="259112342+acinurettin-boop@users.noreply.github.com",
-                             GIT_COMMITTER_EMAIL="259112342+acinurettin-boop@users.noreply.github.com")
+                             GIT_AUTHOR_NAME="0xaci", GIT_COMMITTER_NAME="0xaci",
+                             GIT_AUTHOR_EMAIL="259112342+0xaci@users.noreply.github.com",
+                             GIT_COMMITTER_EMAIL="259112342+0xaci@users.noreply.github.com")
                   helper = '!f() { if test "$1" = get; then echo username=aci44; echo "password=$HF_WRITE_TOKEN"; fi; }; f'
                   def git(*args):
                       return subprocess.check_output(["git", "-c", "credential.helper=", "-c", "credential.helper=" + helper,

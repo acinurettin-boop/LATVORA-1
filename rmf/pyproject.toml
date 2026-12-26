@@ -8,10 +8,10 @@ name = "latvora"
 # one source of the version: rmf/src/rmf/_version.py (read statically, no import); rmf.__version__ at run time
 dynamic = ["version"]
 description = "LATVORA-1: trainable probabilistic forecaster of market returns (SELF / REL; architecture only, no trained weights)"
-readme = { text = "LATVORA-1 probabilistic market-return forecaster (import name: rmf). Documentation: https://github.com/acinurettin-boop/LATVORA-1", content-type = "text/plain" }
+readme = { text = "LATVORA-1 probabilistic market-return forecaster (import name: rmf). Documentation: https://github.com/0xaci/LATVORA-1", content-type = "text/plain" }
 license = "PolyForm-Noncommercial-1.0.0"
 license-files = ["LICENSE"]
-authors = [{ name = "acinurettin-boop" }]
+authors = [{ name = "0xaci" }]
 keywords = ["forecasting", "probabilistic", "time-series", "pytorch", "calibration", "finance"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -52,9 +52,9 @@ all = ["torch>=2.9.1,<3", "optuna>=5.0.0,<6"]
 test = ["pytest>=9.2.0,<10"]
 
 [project.urls]
-Homepage = "https://github.com/acinurettin-boop/LATVORA-1"
-Source = "https://github.com/acinurettin-boop/LATVORA-1"
-Issues = "https://github.com/acinurettin-boop/LATVORA-1/issues"
+Homepage = "https://github.com/0xaci/LATVORA-1"
+Source = "https://github.com/0xaci/LATVORA-1"
+Issues = "https://github.com/0xaci/LATVORA-1/issues"
 "Model card" = "https://huggingface.co/aci44/latvora"
 
 [project.scripts]

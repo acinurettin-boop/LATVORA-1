@@ -3,6 +3,15 @@
 All notable changes are listed here. Versions follow semantic versioning; [PUBLIC_API.md](PUBLIC_API.md) section 2
 defines what each kind of release may change.
 
+## Unreleased
+
+Documentation and examples only; the package is unchanged.
+
+* Example weights for crypto 4 h bars, as a separate release with their own license.
+* A reproducible benchmark against EWMA, GARCH, HAR and a fixed distribution (`benchmarks/crypto_4h`).
+* A Colab notebook that forecasts one coin (`examples/06_forecast_demo.ipynb`).
+* The repository moved to `github.com/0xaci/LATVORA-1`.
+
 ## 1.42.2 - 2026-12-20
 
 Improved numerical regression tests across CPU platforms and clarified internal training names. Training and inference calculations are unchanged.
@@ -25,7 +34,7 @@ Improved numerical regression tests across CPU platforms and clarified internal 
 ### Install
 
 ```bash
-pip install "latvora[cpu] @ git+https://github.com/acinurettin-boop/LATVORA-1@v1.42.2#subdirectory=rmf"
+pip install "latvora[cpu] @ git+https://github.com/0xaci/LATVORA-1@v1.42.2#subdirectory=rmf"
 ```
 
 Install the PyTorch build for your device first; see the README.
